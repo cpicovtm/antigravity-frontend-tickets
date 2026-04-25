@@ -1,0 +1,37 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Antigravity</h1>
+        <p class="tagline">Tickets</p>
+      </div>
+    </div>
+
+    <div class="user-chip">
+      <span class="mono">{{ auth.user()?.email ?? '—' }}</span>
+      <span class="pill" *ngIf="auth.profile()">{{ auth.profile() }}</span>
+      <span class="pill muted-pill" *ngIf="!auth.profile()">Perfil: sincronizando…</span>
+    </div>
+
+    <nav class="nav-main" aria-label="Principal">
+      <a routerLink="/tickets" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tickets</a>
+      <a routerLink="/tickets/nuevo" routerLinkActive="active" *ngIf="isCliente()">Nuevo ticket</a>
+    </nav>
+
+    <div class="nav-section" *ngIf="auth.isAdmin()">
+      <p class="nav-label">Administración</p>
+      <nav class="nav-sub" aria-label="Administración">
+        <a routerLink="/admin/perfiles" routerLinkActive="active">Perfiles</a>
+        <a routerLink="/admin/modulos" routerLinkActive="active">Módulos</a>
+        <a routerLink="/admin/opciones" routerLinkActive="active">Opciones</a>
+      </nav>
+    </div>
+
+    <button type="button" class="logout" (click)="logout()">Cerrar sesión</button>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

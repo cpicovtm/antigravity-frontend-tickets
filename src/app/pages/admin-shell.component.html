@@ -1,0 +1,14 @@
+<div class="admin-wrap">
+  <header class="admin-head">
+    <h2>Administración</h2>
+    <p class="muted">Perfiles, módulos y opciones del sistema</p>
+  </header>
+  <nav class="admin-tabs" aria-label="Secciones de administración">
+    <a routerLink="perfiles" routerLinkActive="active">Perfiles</a>
+    <a routerLink="modulos" routerLinkActive="active">Módulos</a>
+    <a routerLink="opciones" routerLinkActive="active">Opciones</a>
+  </nav>
+  <div class="admin-outlet">
+    <router-outlet />
+  </div>
+</div>

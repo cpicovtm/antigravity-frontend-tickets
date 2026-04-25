@@ -1,0 +1,17 @@
+<section class="page" *ngIf="ticket">
+  <h2 class="page-title">{{ ticket.title }}</h2>
+  <p class="page-sub">
+    <span class="tag">{{ ticket.status }}</span>
+    <span class="tag dim">{{ ticket.priority }}</span>
+  </p>
+  <div class="card panel">
+    <p class="body">{{ ticket.description }}</p>
+    <div class="actions" *ngIf="canManageStatus()">
+      <button type="button" class="btn-warn" (click)="setStatus('IN_PROGRESS')">Atendiendo</button>
+      <button type="button" class="btn-danger" (click)="setStatus('REJECTED')">Rechazado</button>
+      <button type="button" class="btn-ok" (click)="setStatus('RESOLVED')">Atendido</button>
+    </div>
+  </div>
+</section>
+
+<p class="state state--err" *ngIf="loadError">{{ loadError }}</p>

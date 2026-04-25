@@ -1,0 +1,24 @@
+<section class="page">
+  <h2 class="page-title">Tickets</h2>
+  <p class="page-sub">Listado con estado y prioridad a simple vista.</p>
+
+  <p class="state state--load" *ngIf="loading">Cargando tickets…</p>
+  <p class="state state--err" *ngIf="loadError">{{ loadError }}</p>
+  <p class="state state--empty" *ngIf="!loading && !loadError && tickets.length === 0">No hay tickets para mostrar.</p>
+
+  <div class="grid" *ngIf="!loading && !loadError && tickets.length > 0">
+    <article class="card ticket" *ngFor="let t of tickets; trackBy: trackById">
+      <div class="row">
+        <h3>{{ t.title }}</h3>
+        <span class="badge" [ngClass]="t.status">{{ labelStatus(t.status) }}</span>
+      </div>
+      <p class="desc">{{ t.description }}</p>
+      <div class="row meta">
+        <span class="chip" [ngClass]="t.priority">{{ t.priority }}</span>
+        <time *ngIf="t.createdAt">{{ t.createdAt | date: 'short' }}</time>
+        <span class="no-date" *ngIf="!t.createdAt">—</span>
+      </div>
+      <a class="detail" [routerLink]="['/tickets', t.id]">Ver detalle →</a>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<div class="admin-page">
+  <div class="admin-toolbar">
+    <h3>Módulos</h3>
+    <button *ngIf="auth.isAdmin()" type="button" class="btn-primary" (click)="openCreate()">Nuevo módulo</button>
+  </div>
+
+  <p class="alert alert-error" *ngIf="listError">{{ listError }}</p>
+
+  <div class="table-card" *ngIf="!listError">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of modules">
+          <td class="mono">{{ item.id }}</td>
+          <td><strong>{{ item.name }}</strong></td>
+          <td>{{ item.description ?? '—' }}</td>
+          <td>{{ item.active ? 'Activo' : 'Inactivo' }}</td>
+        </tr>
+        <tr class="empty-row" *ngIf="modules.length === 0">
+          <td colspan="4">No hay módulos registrados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div
+  class="modal-backdrop"
+  *ngIf="createOpen"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-modulo-title"
+  (click)="onBackdropClose($event)"
+>
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h4 id="modal-modulo-title">Nuevo módulo</h4>
+    <form class="modal-form" [formGroup]="moduleForm" (ngSubmit)="submitCreate()">
+      <label>
+        <span>Nombre</span>
+        <input formControlName="name" autocomplete="off" />
+      </label>
+      <label>
+        <span>Descripción</span>
+        <input formControlName="description" autocomplete="off" />
+      </label>
+      <p class="alert alert-error" *ngIf="modalError">{{ modalError }}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" (click)="closeCreate()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="moduleForm.invalid || saving">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

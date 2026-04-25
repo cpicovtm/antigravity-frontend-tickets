@@ -1,0 +1,58 @@
+<div class="admin-page">
+  <div class="admin-toolbar">
+    <h3>Perfiles</h3>
+    <button *ngIf="auth.isAdmin()" type="button" class="btn-primary" (click)="openCreate()">Nuevo perfil</button>
+  </div>
+
+  <p class="alert alert-error" *ngIf="listError">{{ listError }}</p>
+
+  <div class="table-card" *ngIf="!listError">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of profiles">
+          <td class="mono">{{ item.id }}</td>
+          <td><strong>{{ item.name }}</strong></td>
+          <td>{{ item.description ?? '—' }}</td>
+        </tr>
+        <tr class="empty-row" *ngIf="profiles.length === 0">
+          <td colspan="3">No hay perfiles registrados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div
+  class="modal-backdrop"
+  *ngIf="createOpen"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-perfil-title"
+  (click)="onBackdropClose($event)"
+>
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <h4 id="modal-perfil-title">Nuevo perfil</h4>
+    <form class="modal-form" [formGroup]="profileForm" (ngSubmit)="submitCreate()">
+      <label>
+        <span>Nombre</span>
+        <input formControlName="name" autocomplete="off" />
+      </label>
+      <label>
+        <span>Descripción</span>
+        <input formControlName="description" autocomplete="off" />
+      </label>
+      <p class="alert alert-error" *ngIf="modalError">{{ modalError }}</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" (click)="closeCreate()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="profileForm.invalid || saving">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>

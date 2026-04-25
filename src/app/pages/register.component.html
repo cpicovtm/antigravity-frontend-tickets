@@ -1,0 +1,20 @@
+<section class="auth">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="card form-card">
+    <h2>Crear cuenta</h2>
+    <label class="field">
+      <span>Nombre</span>
+      <input autocomplete="name" formControlName="name" />
+    </label>
+    <label class="field">
+      <span>Correo</span>
+      <input type="email" autocomplete="email" formControlName="email" />
+    </label>
+    <label class="field">
+      <span>Contraseña</span>
+      <input type="password" autocomplete="new-password" formControlName="password" />
+    </label>
+    <button type="submit" [disabled]="form.invalid || loading">{{ loading ? 'Creando…' : 'Registrarme' }}</button>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <p class="footer">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  </form>
+</section>

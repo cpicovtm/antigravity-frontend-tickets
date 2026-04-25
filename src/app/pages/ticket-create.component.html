@@ -1,0 +1,27 @@
+<section class="page">
+  <h2 class="page-title">Nuevo ticket</h2>
+  <p class="page-sub">Describe el problema con claridad; el equipo de soporte lo revisará.</p>
+  <div class="card panel">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="field">
+        <span>Título</span>
+        <input formControlName="title" />
+      </label>
+      <label class="field">
+        <span>Descripción</span>
+        <textarea rows="5" formControlName="description"></textarea>
+      </label>
+      <label class="field">
+        <span>Prioridad</span>
+        <select formControlName="priority">
+          <option value="LOW">Baja</option>
+          <option value="MEDIUM">Media</option>
+          <option value="HIGH">Alta</option>
+          <option value="URGENT">Urgente</option>
+        </select>
+      </label>
+      <button type="submit" [disabled]="form.invalid || loading">{{ loading ? 'Enviando…' : 'Crear ticket' }}</button>
+    </form>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </div>
+</section>
